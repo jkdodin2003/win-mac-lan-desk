@@ -1,26 +1,48 @@
-# Win + Mac 纯局域网双机协同套件（win-mac-lan-desk）
+<div align="center">
 
-一套**纯局域网直连、零外网依赖、不干扰代理/VPN/TUN** 的 Windows + macOS 键鼠与剪贴板协同部署脚手架。
+# Win + Mac 纯局域网双机协同套件 (`win-mac-lan-desk`)
 
-把两台开源工具组合打通并避开常见深坑：
+**一套键鼠无缝控制 Windows + Mac · 截图 / 微信图片 / 文件跨机 `Ctrl+C / Ctrl+V` · 纯局域网零代理干扰**
 
-- **[Deskflow](https://github.com/deskflow/deskflow)**（GPL-2.0）：负责一套键鼠跨屏无缝切换（支持 `Ctrl ↔ Command` 键位互换）
-- **[SyncClipboard](https://github.com/Jeric-X/SyncClipboard)**（MIT）：负责文字、高清截图、微信图片、单文件/多文件跨机 `Ctrl+C / Ctrl+V`（最高 100 MB）
+[简体中文](README.md) · [English](README_EN.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS%20(Intel%20%26%20Apple%20Silicon)-informational)](#快速部署3-分钟打通)
+[![Upstream: Deskflow](https://img.shields.io/badge/KVM-Deskflow%20(GPL--2.0)-brightgreen)](https://github.com/deskflow/deskflow)
+[![Upstream: SyncClipboard](https://img.shields.io/badge/Clipboard-SyncClipboard%20(MIT)-orange)](https://github.com/Jeric-X/SyncClipboard)
+
+</div>
+
+如果你正在找 **Windows + Mac 一套键鼠共享**、**Barrier / Input Leap / Synergy 替代方案**、**Windows 版通用控制（Universal Control）**，或者想解决 **微信截图 / 大图 / 文件跨机粘贴失败** 且 **绝不干扰 Mac 代理 / VPN / TUN 节点**——这套开箱即用的一键部署脚手架就是为此设计的。
+
+把两款成熟开源工具组合打通并避开常见深坑：
+
+- **[Deskflow](https://github.com/deskflow/deskflow)**（GPL-2.0）：负责一套键鼠跨屏无缝切换（TLS 加密，支持 `Ctrl ↔ Command` 键位互换）
+- **[SyncClipboard](https://github.com/Jeric-X/SyncClipboard)**（MIT）：负责文字、高清/Retina 截图、微信图片、单文件/多文件跨机 `Ctrl+C / Ctrl+V`（默认上限 100 MB）
 
 > ⚠️ **声明与开源协议说明**：本仓库**不包含** Deskflow 或 SyncClipboard 的二进制或源码，仅提供本组合方案的**自动化部署脚本、脱敏配置模板、Agent 协作提示词与实测避坑指南**（以 MIT 协议开源）。上游软件版权归各自作者与对应开源协议所有。
 
 ---
 
-## 为什么是这个组合？
+## 为什么选这个组合？
 
-| 痛点 | 只用 Deskflow | Deskflow + SyncClipboard（本方案） |
-| --- | --- | --- |
-| 鼠标跨屏无缝切换 | ✅ 丝滑（TLS 加密） | ✅ 由 Deskflow 专职负责 |
-| 跨机文字复制粘贴 | ✅ 支持 | ✅ 支持（关掉 Deskflow 剪贴板防冲突） |
-| 高清/Retina 截图粘贴 | ❌ 默认 3 MB 上限，容易丢图或断连 | ✅ 稳定同步，上限可调（默认 100 MB） |
-| 微信图片 / 任意文件跨机粘贴 | ❌ 不支持传文件 | ✅ 支持单文件 / 多文件 `Ctrl+C / Ctrl+V` |
-| Mac 代理 / VPN / TUN 纯净度 | ✅ 仅走局域网 | ✅ 强制 `Proxy.Type = None`，关闭自动查更新 |
-| 开源免费 | ✅ | ✅ |
+| 需求 / 痛点 | 只用 Barrier / Input Leap | 只用 Deskflow | 微软 Mouse without Borders | Deskflow + SyncClipboard（本方案） |
+| --- | --- | --- | --- | --- |
+| Windows + macOS 跨系统 | ⚠️ 维护放缓/偶发权限问题 | ✅ 活跃维护，体验最稳 | ❌ 仅限 Windows 间 | ✅ 由 Deskflow 专职负责 |
+| 一套键鼠跨屏无缝切换 | ✅ | ✅（TLS 加密） | ✅ | ✅ |
+| 跨机文字复制粘贴 | ✅ | ✅ | ✅ | ✅（关闭 Deskflow 剪贴板防冲突） |
+| 高清 / Retina 截图粘贴 | ❌ 常丢图 | ❌ 默认 3 MB 上限易丢图 | ❌ 不支持 Mac | ✅ 稳定同步（默认 100 MB） |
+| 微信图片 / 任意文件 `Ctrl+C / Ctrl+V` | ❌ 不支持 | ❌ 不支持传文件 | ❌ 不支持 Mac | ✅ 支持单文件 / 多文件 |
+| Mac 代理 / VPN / TUN 纯净度 | ✅ 仅走局域网 | ✅ 仅走局域网 | — | ✅ 强制 `Proxy.Type = None`，关闭自动查更新 |
+| 完全免费开源 | ✅ | ✅ | 免费闭源 | ✅ |
+
+---
+
+## 典型使用场景
+
+- **开发与 AI 办公双机流**：Windows 当主力机 + 键鼠中心，鼠标滑到左边 Mac 的 Claude / Agent 输入框里直接粘贴截图或需求文件。
+- **微信截图 / 聊天文件跨机秒传**：Windows 微信里对图片或文件按 `Ctrl+C`，滑到 Mac 直接 `Ctrl+V`；Mac 按 `⌘+Shift+4` 截图，滑回 Windows 微信直接 `Ctrl+V` 发送。
+- **对 Mac 网络纯净度要求极高**：不想开 Tailscale 抢路由/DNS，也不想任何工具走代理——全部通信锁定在 `192.168.x.x` 局域网直连。
 
 ---
 
@@ -28,7 +50,8 @@
 
 ```text
 win-mac-lan-desk/
-├── README.md                          # 总览与快速上手
+├── README.md                          # 中文总览与快速上手
+├── README_EN.md                       # English documentation
 ├── LICENSE                            # MIT 协议（仅覆盖本仓库脚本与文档）
 ├── .gitignore
 ├── scripts/
@@ -47,7 +70,7 @@ win-mac-lan-desk/
 
 ---
 
-## 安全边界（为什么不会干扰代理/VPN/节点环境）
+## 安全边界（为什么不会干扰代理 / VPN / 节点环境）
 
 - **纯局域网通信**：Deskflow 默认走 TCP `24800`（带 TLS 加密），SyncClipboard 默认走 TCP `5033`（仅限局域网 `LocalSubnet` 入站）。
 - **零虚拟网卡、零路由修改**：不创建 TUN、不改系统 DNS、不碰任何 Clash / Mihomo / Surge / Shadowrocket 规则。
@@ -125,3 +148,7 @@ chmod +x ./scripts/setup-macos.sh
 - [SyncClipboard](https://github.com/Jeric-X/SyncClipboard) — 开源跨平台剪贴板同步工具（MIT）
 
 遇到鼠标卡顿、连不上端口或剪贴板冲突，请查看 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)。
+
+---
+
+如果这套避坑脚手架帮到你省下折腾时间，欢迎点一个 ⭐ Star 收藏备用，也欢迎提 Issue 补充你在不同系统/路由器环境下遇到的坑。
