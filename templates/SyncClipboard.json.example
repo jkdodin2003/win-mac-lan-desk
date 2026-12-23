@@ -1,0 +1,52 @@
+{
+  "ConfigVersion": 3,
+  "ServerService": {
+    "SwitchOn": true,
+    "Port": 5033,
+    "UserName": "REPLACE_WITH_USER",
+    "Password": "REPLACE_WITH_RANDOM_PASSWORD",
+    "EnableHttps": false,
+    "MaxHistoryCount": 500,
+    "HistoryRetentionMinutes": 0
+  },
+  "Account": {
+    "AccountId": "1",
+    "AccountType": "SyncClipboard"
+  },
+  "SavedAccounts": {
+    "SyncClipboard": {
+      "1": {
+        "RemoteURL": "http://127.0.0.1:5033/",
+        "UserName": "REPLACE_WITH_USER",
+        "Password": "REPLACE_WITH_RANDOM_PASSWORD",
+        "DeletePreviousFilesOnPush": true,
+        "CustomName": "Local-LAN-Server"
+      }
+    }
+  },
+  "SyncService": {
+    "SyncSwitchOn": true,
+    "PullSwitchOn": true,
+    "PushSwitchOn": true,
+    "EnableUploadText": true,
+    "EnableUploadImage": true,
+    "EnableUploadSingleFile": true,
+    "EnableUploadMultiFile": true,
+    "NotifyOnDownloaded": false,
+    "NotifyFileSyncProgress": true,
+    "MaxFileByte": 104857600,
+    "IntervalTime": 1,
+    "RetryTimes": 3,
+    "TimeOut": 100
+  },
+  "Proxy": {
+    "Type": "None",
+    "Address": ""
+  },
+  "Program": {
+    "CheckUpdateOnStartUp": false,
+    "CheckUpdateForBeta": false,
+    "AutoDownloadUpdate": false,
+    "HideWindowOnStartup": false
+  }
+}

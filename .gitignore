@@ -1,0 +1,25 @@
+# Local secrets & generated configs
+*.local.*
+*.secret.*
+*.env
+.env*
+*.pem
+*.key
+trusted-clients
+trusted-servers
+SyncClipboard.json
+Deskflow.conf
+deskflow-server.conf
+
+# Logs & temp installers
+*.log
+*.msi
+*.exe
+*.dmg
+*.zip
+tmp/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db

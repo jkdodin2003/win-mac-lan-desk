@@ -1,0 +1,10 @@
+section: links
+	MacBook-Air:
+		right = WINDOWS-HOST
+	WINDOWS-HOST:
+		left = MacBook-Air
+end
+
+section: options
+	clipboardSharing = false
+end
