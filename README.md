@@ -152,3 +152,12 @@ chmod +x ./scripts/setup-macos.sh
 ---
 
 如果这套避坑脚手架帮到你省下折腾时间，欢迎点一个 ⭐ Star 收藏备用，也欢迎提 Issue 补充你在不同系统/路由器环境下遇到的坑。
+
+---
+
+## 更多开源效率与 AI 工具（`jkdodin2003`）
+
+- **[`codex-session-finder`](https://github.com/jkdodin2003/codex-session-finder)** — Windows 本地秒搜 OpenAI Codex 与 Google Antigravity（Gemini）全部历史对话并一键接续
+- **[`ai-ics-guide`](https://github.com/jkdodin2003/ai-ics-guide)** — AI 工控实战向导桌面软件（覆盖 PLC / HMI / EPLAN / AutoCAD 开源 MCP & Skill 全家桶）
+
+**检索关键词**：`Win Mac 键鼠共享`、`Windows Mac 跨机剪贴板`、`微信图片跨机粘贴`、`Deskflow SyncClipboard 一键部署`、`Barrier Input Leap Synergy 替代`、`通用控制 Windows 版`、`纯局域网软件 KVM`。

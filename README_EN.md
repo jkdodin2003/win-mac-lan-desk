@@ -95,3 +95,12 @@ Automatically detects `arm64` (Apple Silicon) vs `x86_64` (Intel), removes quara
 - [SyncClipboard](https://github.com/Jeric-X/SyncClipboard) (MIT)
 
 If this saved you setup time, consider leaving a ⭐ Star so others searching for a clean Windows + macOS LAN setup can find it too.
+
+---
+
+## More Open-Source Productivity & AI Tools (`jkdodin2003`)
+
+- **[`codex-session-finder`](https://github.com/jkdodin2003/codex-session-finder)** — Local SQLite FTS5 full-text search & CLI resume for OpenAI Codex and Google Antigravity (Gemini) sessions on Windows
+- **[`ai-ics-guide`](https://github.com/jkdodin2003/ai-ics-guide)** — Desktop AI Playbook & Launcher for Industrial Automation (PLC / HMI / EPLAN / AutoCAD MCPs & Skills)
+
+**Keywords**: `Windows macOS Keyboard Mouse Sharing`, `Universal Clipboard Windows Mac`, `Deskflow SyncClipboard`, `Barrier Input Leap Synergy Alternative`, `Software KVM LAN`, `Zero VPN Interference`.
